@@ -69,7 +69,11 @@ def parse_args() -> argparse.Namespace:
 
 def main():
     args = parse_args()
-    url = args.url or input('Enter YouTube URL: ').strip()
+    try:
+        url = args.url or input('Enter YouTube URL: ').strip()
+    except (KeyboardInterrupt, EOFError):
+        print('\nCancelled.', file=sys.stderr)
+        sys.exit(130)
     if not url:
         print('Error: URL is required.', file=sys.stderr)
         sys.exit(2)
@@ -86,6 +90,9 @@ def main():
             filename_any = ydl.prepare_filename(info)
             filename_str = str(filename_any)
             print(f"Saved to: {humanize(filename_str)}")
+    except KeyboardInterrupt:
+        print('\nDownload cancelled.', file=sys.stderr)
+        sys.exit(130)
     except Exception as e:
         print(f"Download failed: {e}", file=sys.stderr)
         sys.exit(1)
