@@ -6,7 +6,7 @@ A simple Python CLI to download a single YouTube video while showing real-time p
 - Download a single YouTube video with a clean progress display
 - Choose output folder and custom filename
 - Reasonable default format that prefers single MP4; can merge best video+audio when available
-- Cross-platform (Windows, macOS, Linux) with Python 3.8+
+- Cross-platform (Windows, macOS, Linux) with Python 3.11+
 
 Common use cases:
 - Save a tutorial or your own uploaded content for offline viewing
@@ -17,7 +17,7 @@ Common use cases:
 Only download content that you own or have permission to download. Respect copyright laws and YouTube’s Terms of Service.
 
 ## Prerequisites
-- Python 3.8+
+- Python 3.11+ (current yt-dlp releases require Python 3.11 or newer; on older Python, pip installs an outdated yt-dlp that may no longer work with YouTube)
 - pip
 - ffmpeg (optional but recommended if merging video+audio is needed)
 
